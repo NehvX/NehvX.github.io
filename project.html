@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project | Hacker</title>
+  <meta name="description" content="A cracked project file.">
+  <meta name="theme-color" content="#030603">
+  <link rel="icon" href="./shared/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=VT323&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="./shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-project">
+  <noscript><p class="noscript">This site needs JavaScript to load its content.</p></noscript>
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+
+  <div class="app" id="app">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="top">
+      <a class="logo" href="index.html#about" id="logo"></a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="index.html#about"><i class="ph-bold ph-user-focus" aria-hidden="true"></i>About me</a>
+        <a href="index.html#projects" aria-current="page"><i class="ph-bold ph-folder-lock" aria-hidden="true"></i>Projects</a>
+        <a href="index.html#terminal"><i class="ph-bold ph-terminal-window" aria-hidden="true"></i>Terminal</a>
+      </nav>
+      <div class="meter" id="meter" title="Projects you have opened">
+        <span class="meter__label"><i class="ph-bold ph-lock-key-open" aria-hidden="true"></i>Files cracked</span>
+        <span class="meter__count" id="meter-count">0/0</span>
+        <span class="meter__bar" aria-hidden="true"><span id="meter-bar"></span></span>
+      </div>
+      <button type="button" class="btn btn--small btn--ghost" id="ach-btn" aria-label="Achievements">
+        <i class="ph-bold ph-trophy" aria-hidden="true"></i><span id="ach-count">0/0</span>
+      </button>
+      <button type="button" class="btn btn--small" data-open-contact>
+        <i class="ph-bold ph-chat-teardrop-text" aria-hidden="true"></i><span>Message me</span>
+      </button>
+    </header>
+
+    <main id="main" tabindex="-1" class="dossier">
+      <a class="back" href="index.html#projects"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i>All secret files</a>
+      <article class="dossier__card" id="dossier"></article>
+      <nav class="pager" aria-label="More projects" id="pager"></nav>
+    </main>
+  </div>
+
+  <script src="./site-config.js"></script>
+  <script src="./shared/core.js"></script>
+  <script src="anims.js"></script>
+  <script src="shared.js"></script>
+  <script src="project.js"></script>
+</body>
+</html>

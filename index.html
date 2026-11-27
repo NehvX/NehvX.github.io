@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Hacker</title>
+  <meta name="description" content="An engineer's portfolio as a hacker terminal.">
+  <meta name="theme-color" content="#030603">
+  <link rel="icon" href="./shared/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=VT323&family=Noto+Sans+Devanagari:wght@600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="./shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><p class="noscript">This site needs JavaScript to load its content.</p></noscript>
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+
+  <!-- Click-to-start boot: BIOS-style power-on self test -->
+  <div class="boot" id="boot" hidden role="dialog" aria-modal="true" aria-labelledby="boot-title">
+    <canvas class="boot__circuit" id="boot-circuit" aria-hidden="true"></canvas>
+    <div class="boot__screen">
+      <p class="boot__bios">VA-BIOS v12.0 &middot; (c) <span data-year></span> &middot; node: bengaluru-01</p>
+      <h1 class="boot__title" id="boot-title">System ready</h1>
+      <p class="boot__hint">Select <strong>Boot</strong> or press Enter to start. Press Esc to skip.</p>
+      <button type="button" class="btn btn--big boot__start" id="boot-start">
+        <i class="ph-bold ph-power" aria-hidden="true"></i><span>Boot</span>
+      </button>
+      <ol class="boot__log" id="boot-log" aria-live="polite"></ol>
+      <div class="boot__bar" aria-hidden="true"><span id="boot-bar"></span></div>
+      <button type="button" class="boot__skip" id="boot-skip">
+        <i class="ph-bold ph-skip-forward" aria-hidden="true"></i>Skip intro
+      </button>
+    </div>
+  </div>
+
+  <div class="app" id="app">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="top">
+      <a class="logo" href="#about" data-view-link="about" id="logo"></a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#about" data-view-link="about"><i class="ph-bold ph-user-focus" aria-hidden="true"></i>About me</a>
+        <a href="#projects" data-view-link="projects"><i class="ph-bold ph-folder-lock" aria-hidden="true"></i>Projects</a>
+        <a href="#terminal" data-view-link="terminal"><i class="ph-bold ph-terminal-window" aria-hidden="true"></i>Terminal</a>
+      </nav>
+      <div class="meter" id="meter" title="Projects you have opened">
+        <span class="meter__label"><i class="ph-bold ph-lock-key-open" aria-hidden="true"></i>Files cracked</span>
+        <span class="meter__count" id="meter-count">0/0</span>
+        <span class="meter__bar" aria-hidden="true"><span id="meter-bar"></span></span>
+      </div>
+      <button type="button" class="btn btn--small btn--ghost" id="ach-btn" aria-label="Achievements">
+        <i class="ph-bold ph-trophy" aria-hidden="true"></i><span id="ach-count">0/0</span>
+      </button>
+      <button type="button" class="btn btn--small" data-open-contact>
+        <i class="ph-bold ph-chat-teardrop-text" aria-hidden="true"></i><span>Message me</span>
+      </button>
+    </header>
+
+    <main id="main" tabindex="-1" class="stage">
+      <!-- About: the landing view -->
+      <section class="view view--about" data-view="about" aria-labelledby="about-title">
+        <div class="about__card">
+          <div class="flip idcard" id="idcard">
+            <div class="flip__inner">
+              <div class="flip__face flip__front" id="idcard-front">
+                <button type="button" class="idcard__photo-btn" id="idcard-flip" aria-label="Flip photo to show my ID card">
+                  <span class="idcard__frame">
+                    <img class="idcard__photo" id="idcard-photo" width="600" height="750" alt="">
+                    <span class="idcard__scan" aria-hidden="true"></span>
+                  </span>
+                  <span class="idcard__hint"><i class="ph-bold ph-arrows-clockwise" aria-hidden="true"></i>Click to flip my ID card</span>
+                </button>
+              </div>
+              <div class="flip__face flip__back" id="idcard-back"></div>
+            </div>
+          </div>
+          <ul class="links" id="links"></ul>
+          <figure class="fab">
+            <canvas class="fab__canvas" id="fab-canvas" role="img" aria-label="Animation of a model CPU: a fab head prints the chip die line by line, then the four cores power up and data races around the ring bus"></canvas>
+            <figcaption class="fab__cap"><span class="anim__dot" aria-hidden="true"></span>VA-27: a CPU on the fab line</figcaption>
+          </figure>
+        </div>
+
+        <div class="about__text">
+          <p class="eyebrow">Identity confirmed</p>
+          <h1 class="about__name" id="about-title"><span class="sr-only" id="about-name-sr"></span><span id="about-name" aria-hidden="true"></span></h1>
+          <p class="about__role" id="about-role"></p>
+          <div class="about__bio" id="about-bio"></div>
+          <ul class="stats" id="stats"></ul>
+          <div class="about__actions">
+            <a class="btn btn--big" href="#projects" data-view-link="projects"><i class="ph-bold ph-folder-lock" aria-hidden="true"></i><span>Crack my project files</span></a>
+            <a class="btn btn--ghost" href="#terminal" data-view-link="terminal"><i class="ph-bold ph-terminal-window" aria-hidden="true"></i><span>Open the terminal</span></a>
+          </div>
+
+          <div class="panel">
+            <h2 class="sub"><i class="ph-bold ph-pulse" aria-hidden="true"></i>Currently building</h2>
+            <ul class="now" id="now"></ul>
+          </div>
+
+          <div class="panel">
+            <h2 class="sub"><i class="ph-bold ph-briefcase" aria-hidden="true"></i>Founder, school and certificates</h2>
+            <ul class="creds" id="school"></ul>
+          </div>
+
+          <div class="panel">
+            <h2 class="sub"><i class="ph-bold ph-lightning" aria-hidden="true"></i>Abilities unlocked</h2>
+            <div class="skills" id="skills"></div>
+          </div>
+
+          <div class="panel">
+            <h2 class="sub"><i class="ph-bold ph-compass" aria-hidden="true"></i>Side quests</h2>
+            <ul class="quests" id="quests"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects: tiles on the left, the open file on the right -->
+      <section class="view view--projects" data-view="projects" aria-labelledby="files-title" hidden>
+        <div class="files">
+          <div class="files__head">
+            <h2 class="files__title" id="files-title">Project files</h2>
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter" data-filter="software" aria-pressed="false">Software</button>
+              <button type="button" class="filter" data-filter="hardware" aria-pressed="false">Hardware</button>
+              <button type="button" class="filter" data-filter="locked" aria-pressed="false">Locked</button>
+            </div>
+          </div>
+          <ol class="tiles" id="tiles"></ol>
+          <p class="files__tip"><i class="ph-bold ph-keyboard" aria-hidden="true"></i>Arrow keys move between files. <button type="button" class="linkish" id="reset-btn">Lock them all again</button></p>
+        </div>
+
+        <article class="case" id="case" aria-live="polite">
+          <div class="case__frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="case__lock" id="case-lock" hidden>
+            <i class="ph-bold ph-lock-key" aria-hidden="true"></i>
+            <p class="case__lock-text">Cracking file<span class="dots"></span></p>
+            <div class="case__lock-bar"><span id="case-lock-bar"></span></div>
+          </div>
+          <div class="case__body" id="case-body"></div>
+        </article>
+      </section>
+
+      <!-- Terminal: for developers -->
+      <section class="view view--terminal" data-view="terminal" aria-labelledby="term-title" hidden>
+        <div class="term-note">
+          <i class="ph-bold ph-code" aria-hidden="true"></i>
+          <div>
+            <h2 class="term-note__title" id="term-title">Developer terminal</h2>
+            <p>This page is for developers who would rather type than click. It is a working terminal: pull up my projects, skills and contact details with commands. Type <kbd>help</kbd> to see them all. Not a developer? The tabs above have everything too.</p>
+          </div>
+        </div>
+        <div class="term" id="term">
+          <div class="term__bar" aria-hidden="true"><span class="term__dots"><span></span><span></span><span></span></span><span id="term-title-bar">guest@portfolio: ~</span></div>
+          <div class="term__out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+          <form class="term__line" id="term-form" autocomplete="off">
+            <label for="term-in" class="term__ps1" id="term-ps1">guest@portfolio:~$</label>
+            <input id="term-in" class="term__in" type="text" spellcheck="false" autocapitalize="off" enterkeyhint="send" aria-describedby="term-title">
+          </form>
+        </div>
+        <p class="term-tip">Tips: <kbd>Tab</kbd> completes commands, <kbd>&uarr;</kbd> <kbd>&darr;</kbd> scroll through history, <kbd>clear</kbd> wipes the screen.</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="foot__hint">Psst. Some things here are hidden.</span>
+      <button type="button" class="linkish" id="replay"><i class="ph-bold ph-arrow-counter-clockwise" aria-hidden="true"></i>Replay intro</button>
+    </footer>
+  </div>
+
+  <script src="./site-config.js"></script>
+  <script src="./shared/core.js"></script>
+  <script src="anims.js"></script>
+  <script src="circuit.js"></script>
+  <script src="fab.js"></script>
+  <script src="shared.js"></script>
+  <script src="main.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

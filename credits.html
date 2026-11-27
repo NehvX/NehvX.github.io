@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Credits</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="./shared/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=VT323&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+  <link rel="stylesheet" href="./shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-credits">
+  <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+  <main class="credits" id="main">
+    <h1 class="sr-only">Credits</h1>
+    <div class="credits__roll" id="roll"></div>
+  </main>
+  <nav class="credits__nav">
+    <a class="btn btn--small" href="index.html#about"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span>Back to the site</span></a>
+    <button type="button" class="btn btn--small btn--ghost" id="pause"><i class="ph-bold ph-pause" aria-hidden="true"></i><span>Pause</span></button>
+  </nav>
+
+  <script src="./site-config.js"></script>
+  <script src="./shared/core.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var S = window.Site;
+      var c = S.config;
+      var e = S.esc;
+      var names = c.credits && c.credits.length ? c.credits : [c.name];
+      var roll = document.getElementById("roll");
+
+      roll.innerHTML =
+        '<p class="credits__kicker">You found the secret.</p>' +
+        '<p class="credits__title">Credits</p>' +
+        '<p class="credits__sub">' + e(c.name) + "&apos;s portfolio</p>" +
+        names.map(function (n) { return '<p class="credits__name">' + e(n) + "</p>"; }).join("") +
+        '<p class="credits__end">Thanks for looking around.</p>' +
+        '<p class="credits__sub">Built in plain HTML, CSS and JavaScript.</p>';
+
+      if (window.C1 && window.C1.achieve) window.C1.achieve("credits");
+
+      var btn = document.getElementById("pause");
+      btn.addEventListener("click", function () {
+        var paused = roll.classList.toggle("is-paused");
+        btn.innerHTML = S.icon(paused ? "play" : "pause") + "<span>" + (paused ? "Play" : "Pause") + "</span>";
+      });
+    })();
+  </script>
+</body>
+</html>
