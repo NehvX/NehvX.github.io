@@ -1002,13 +1002,17 @@ a.chiplink:hover {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(2.2) brightness(0.85) contrast(1.15);
-  transition: filter 0.3s;
+  transition: transform 0.3s;
 }
 
+/* The photo stays in full colour; only a faint scan line passes over it. */
 .idcard__photo-btn:hover .idcard__photo,
 .idcard__photo-btn:focus-visible .idcard__photo {
-  filter: none;
+  transform: scale(1.02);
+}
+
+.idcard__frame .idcard__scan {
+  opacity: 0.35;
 }
 
 .idcard__scan {
