@@ -348,6 +348,13 @@ window.SITE_CONFIG = {
 
   languages: ["English", "Hindi", "Kannada"],
 
+  // Visitor analytics written to your Google Sheet (see analytics/SETUP.md).
+  // Paste the Apps Script web app URL (ends in /exec). Only runs on these hosts.
+  analytics: {
+    endpoint: "https://script.google.com/macros/s/AKfycbwdJSDW3B5TuNOOMjvdGMcBVyD71otbmgFTauwgSn4ps27s_dLARTSWyV_eqJIiv3qD3A/exec",
+    hosts: ["nehvx.github.io"]
+  },
+
   contact: {
     // Free, static-friendly form service. Create a form at https://formspree.io,
     // then paste its endpoint here, e.g. "https://formspree.io/f/abcdwxyz".

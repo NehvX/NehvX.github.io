@@ -3068,3 +3068,14 @@ body.is-credits {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+.foot__privacy {
+  color: #4f7059;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 900px) {
+  .foot__privacy {
+    display: none;
+  }
+}
